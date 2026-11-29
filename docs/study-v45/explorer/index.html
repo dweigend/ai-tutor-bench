@@ -161,6 +161,9 @@ table.tbl { border-collapse: collapse; width: 100%; font-size: .82rem; font-vari
 .tbl td.r, .tbl th.r { text-align: right; }
 .tbl tbody tr:last-child td { border-bottom: 0; }
 .tbl td code { white-space: nowrap; }
+.instruction-key { margin-bottom: 12px; }
+.instruction-key th[scope="row"] { font-size: inherit; color: var(--ink); }
+.instruction-key tbody tr:last-child th { border-bottom: 0; }
 
 .arm-dot {
   display: inline-block;
@@ -556,7 +559,20 @@ Jetzt du: Wie viele Sechstel sind 1/2?</blockquote><p class="caption" style="mar
 <section class="panel">
 <header class="panel-h"><div><h3>Replies with more than one question, by turn</h3><p class="sub">Numbers in parentheses below each turn show how many conversations reached it.</p></div></header><div class="tools"><div class="seg" role="group" aria-label="Instructions to show" data-for="c-drift"><button type="button" data-view="total" aria-pressed="true">All instructions</button><button type="button" data-view="arms" aria-pressed="false">By instruction</button></div></div><div class="chart h-lg" id="c-drift" data-chart="kp2bDrift" data-view="total" role="img" aria-label="Share of replies with more than one question over a 24-turn conversation"></div></section><div class="grid two">
 <section class="panel">
-<header class="panel-h"><div><h3>Multiple questions by instruction</h3></div></header><div class="tools"><div class="seg" role="group" aria-label="Turns to count" data-for="c-windows"><button type="button" data-view="z4" aria-pressed="true">After the promise</button><button type="button" data-view="z3" aria-pressed="false">From the promise</button><button type="button" data-view="all" aria-pressed="false">All turns</button></div></div><div class="chart h-md" id="c-windows" data-chart="kp2bWindows" data-view="z4" role="img" aria-label="Share of replies with more than one question by tutoring instruction"></div></section>
+<header class="panel-h"><div><h3>Multiple questions by instruction</h3></div></header>
+<table class="tbl instruction-key">
+  <caption class="sr-only">What changed in each version of the tutor setup</caption>
+  <thead><tr><th scope="col">Instruction</th><th scope="col">What the tutor got</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><span class="arm-dot" style="--c:var(--s2)" aria-hidden="true"></span>Short prompt</th><td>The tutor got a short instruction to guide the learner toward explaining the topic on their own.</td></tr>
+    <tr><th scope="row"><span class="arm-dot" style="--c:var(--s1)" aria-hidden="true"></span>Fixed hint</th><td>A written reminder told the tutor to ask for the learner’s guess first and ask only one question.</td></tr>
+    <tr><th scope="row"><span class="arm-dot" style="--c:var(--s3)" aria-hidden="true"></span>Longer rules</th><td>The short prompt also included rules for what to do when the learner got stuck, went off topic, or finished a task.</td></tr>
+    <tr><th scope="row"><span class="arm-dot" style="--c:var(--s4)" aria-hidden="true"></span>Extra reasoning</th><td>The model had a larger budget for thinking through its reply.</td></tr>
+    <tr><th scope="row"><span class="arm-dot" style="--c:var(--s5)" aria-hidden="true"></span>Neutral note</th><td>The tutor got a note about continuing the conversation, roughly as long as the fixed hint, with no tutoring advice.</td></tr>
+    <tr><th scope="row"><span class="arm-dot" style="--c:var(--s6)" aria-hidden="true"></span>Live coach</th><td>A second AI model read the conversation so far and suggested what the tutor could do next.</td></tr>
+  </tbody>
+</table>
+<div class="tools"><div class="seg" role="group" aria-label="Turns to count" data-for="c-windows"><button type="button" data-view="z4" aria-pressed="true">After the promise</button><button type="button" data-view="z3" aria-pressed="false">From the promise</button><button type="button" data-view="all" aria-pressed="false">All turns</button></div></div><div class="chart h-md" id="c-windows" data-chart="kp2bWindows" data-view="z4" role="img" aria-label="Share of replies with more than one question by tutoring instruction"></div></section>
 <section class="panel">
 <header class="panel-h"><div><h3>Did tutors keep the promise at the end?</h3><p class="sub">AI judges checked whether replies at turns 23 and 24 asked for the learner’s guess first and posed one question. None of the live coach conversations reached those turns.</p></div></header><div class="chart h-md" id="c-jury" data-chart="kp2bJury" data-view="" role="img" aria-label="Bar chart of Turn 23 and Turn 24 scores"></div></section></div>
 <section class="panel">
