@@ -306,6 +306,9 @@ main.wrap { padding-top: 32px; padding-bottom: 80px; }
 .empty-row td { text-align: center; color: var(--ink-3); padding: 22px; }
 
 .sec-head p + p { margin-top: .55rem; }
+.overview-intro h2 { margin: 1.15rem 0 .5rem; font-size: 1rem; }
+.overview-intro ol { margin: 0; padding-left: 1.35rem; max-width: 75ch; color: var(--ink-2); font-size: .95rem; }
+.overview-intro li + li { margin-top: .55rem; }
 .sec-head p.source-note { color: var(--ink-3); font-size: .8rem; }
 .evidence-key { margin: 0 0 12px; max-width: 76ch; font-size: .85rem; }
 .evidence-key summary { color: var(--ink-2); cursor: pointer; width: fit-content; }
@@ -318,7 +321,7 @@ main.wrap { padding-top: 32px; padding-bottom: 80px; }
 .pkg td:first-child { min-width: 13ch; }
 .skip-link { position: fixed; top: 6px; left: 6px; z-index: 21; padding: 8px 12px; background: var(--surface); }
 .skip-link:not(:focus) { clip-path: inset(50%); }
-#main { scroll-margin-top: 104px; }
+#main, .tabpanel { scroll-margin-top: 104px; }
 :where(button, summary, a, th, input):focus-visible { scroll-margin-block-start: 104px; }
 .pkg .go { font-weight: 500; text-decoration: none; }
 .pkg .go:hover { text-decoration: underline; }
@@ -420,7 +423,16 @@ html.printing .tabpanel[hidden] { display: block !important; }
 <nav class="tabs" aria-label="Explorer sections"><div class="tabs-in" role="tablist"><button class="tab" role="tab" id="tab-overview" data-panel="overview" aria-controls="overview" aria-selected="true" tabindex="0">Overview</button><button class="tab" role="tab" id="tab-kp1a" data-panel="kp1a" aria-controls="kp1a" aria-selected="false" tabindex="-1">How well did the models tutor?</button><button class="tab" role="tab" id="tab-kp2a" data-panel="kp2a" aria-controls="kp2a" aria-selected="false" tabindex="-1">What helped tutors do better?</button><button class="tab" role="tab" id="tab-kp2b" data-panel="kp2b" aria-controls="kp2b" aria-selected="false" tabindex="-1">Where did tutors struggle?</button><button class="tab" role="tab" id="tab-kp4" data-panel="kp4" aria-controls="kp4" aria-selected="false" tabindex="-1">How were replies scored?</button></div></nav></header>
 <main class="wrap" id="main" tabindex="-1">
 <section class="tabpanel" role="tabpanel" id="overview" aria-labelledby="tab-overview">
-<header class="sec-head"><h1>Explore the tutoring study</h1><p>With a short tutor prompt, Muse-Ember and Gemini scored higher than Qwen and GLM. A hint about what to do next helped mainly in one fractions exercise.</p><p>AI models played the learners and tutors in simulated German conversations. Other AI models automatically scored tutor replies. Human review is needed to check those scores, and studies with real learners would be needed to measure learning.</p></header>
+<header class="sec-head overview-intro">
+  <h1>Explore Tutor-Bench</h1>
+  <p>Tutor-Bench tests how well small AI models guide a learner through a conversation, what kinds of instructions help them tutor better, and how well AI models can judge tutoring replies. In the main study, AI played both roles in simulated German conversations, and other AI models scored the tutors’ replies.</p>
+  <h2>Key findings</h2>
+  <ol>
+    <li><strong>How well the models tutored.</strong> With a short instruction about how to tutor, Muse-Ember and Gemini scored higher than Qwen and GLM under both AI judges. The same model could do much better in one conversation than in another.</li>
+    <li><strong>What helped.</strong> A hint about what to do next raised the score from about 54% to 66% across four exercises. Most of the gain came from one fractions exercise. A longer list of rules, more room to reason, and advice from a second AI all scored below the short instruction alone.</li>
+    <li><strong>How well AI judged the replies.</strong> In a separate English math test, all four AI judges scored the experienced tutor’s reply higher about seven times out of ten. The writers’ experience gives a rough way to check those ratings. Human reviewers still need to check the ratings from longer German conversations, where the AI judges sometimes gave quite different scores.</li>
+  </ol>
+</header>
 <section class="panel"><div class="tools"><button type="button" class="btn sm" data-csv="t-packages" aria-label="Download visible rows as CSV" title="Download visible rows as CSV"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5v8M4.8 7.6L8 10.8l3.2-3.2M3 13.2h10"/></svg>CSV</button></div>
 <details class="evidence-key"><summary>What the assessment labels mean</summary><dl><dt>Test with human-written replies</dt><dd>In a separate English task, the study compared AI scores with who wrote each reply, an experienced tutor or a beginner. The writer’s experience served as a rough guide to quality.</dd><dt>Preliminary AI ratings</dt><dd>AI scores give a first indication. Human reviewers still need to check them on the German conversations.</dd><dt>No formal comparison</dt><dd>Too many suggestions from a second AI failed a format check, so the planned formal comparisons were withheld. The scores describe what happened in the runs.</dd><dt>Counts and text checks</dt><dd>Direct counts and automated checks, such as how often a reply contains more than one question.</dd></dl></details><div class="pkg"><div class="tbl-wrap">
 <table role="table" class="tbl" id="t-packages" data-x><caption class="sr-only">Study findings and how they were assessed</caption>
