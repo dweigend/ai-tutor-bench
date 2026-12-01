@@ -2,13 +2,15 @@
 
 Reproducible evaluation of AI tutor behavior using versioned scenarios, deterministic checks, and blind exports. It tests whether a tutor diagnoses a learner's obstacle, chooses a fitting move, avoids giving away solutions, checks understanding, and returns to the learning goal after diversions.
 
-> **Scope:** `ai-tutor-bench` measures **tutoring behavior in simulated dialogues**, not human learning gains, retention, or transfer.
+> **Scope.** The benchmark measures scaffolding in simulated dialogues, including asking for an attempt before giving a hint, fading support, and switching representations. Retention without help, near and far transfer after days, and preparation for future learning require delayed-transfer studies with human learners, while open-ended creative use of knowledge falls outside the scope of v4.5 and v5.
 
 [Live v4.5 Study Results & Explorer](https://dweigend.github.io/ai-tutor-bench/) · [Reproducibility & Adapter Guide](docs/reproducibility.md) · [v4.5 Study Paper](docs/study-v45/paper.md)
 
 ## Repository contents
 
 This repository ships the runnable **`v5` offline benchmark suite** (`161` planned cells, `seed=0`, built-in `fixture` and `alternate` adapters) alongside the dated **`v4.5` laboratory study documentation** ([Results](https://dweigend.github.io/ai-tutor-bench/study-v45/results/), [Explorer](https://dweigend.github.io/ai-tutor-bench/study-v45/explorer/), [Paper](https://dweigend.github.io/ai-tutor-bench/study-v45/paper/), also viewable offline via `docs/index.html`). The published `v4.5` study used an earlier experimental matrix and cannot be reproduced by running the `v5` offline suite here.
+
+In the v4.5 scaffolding comparison, the pooled jury score is the mean across assessable replies on a `0 / 0.5 / 1` rubric scale.
 
 ## One concrete scenario example
 
@@ -38,4 +40,19 @@ Run `uv run --locked pytest` to execute the test suite. Every one of the `161` p
 ## Evaluate your own model
 
 Implement `AdapterProtocol` and pass your adapter into `run_benchmark(...)` — see the complete runnable example, revision digests, pause/resume workflow, and failure states in the [Reproducibility & Adapter Guide](docs/reproducibility.md).
-ENSE); bundled benchmark inputs and self-hosted documentation licenses are documented in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). AI coding tools assisted with implementation, fixtures, tests, and documentation under human specification and review.
+
+## Citation, license, and AI disclosure
+
+Bundled adapters verify execution and blind replay only. Formal human judge calibration remains open. Cite David Weigend, *AI Tutor Bench* (`0.1.0`) together with commit SHA, `freeze_sha256`, adapter identity, seed, and `check-revisions` digests.
+
+```bibtex
+@software{weigend2026aitutorbench,
+  author  = {Weigend, David},
+  title   = {AI Tutor Bench},
+  version = {0.1.0},
+  year    = {2026},
+  url     = {https://github.com/dweigend/ai-tutor-bench}
+}
+```
+
+Code and tests are [MIT-licensed](LICENSE). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for licenses covering bundled benchmark inputs and self-hosted documentation. AI coding tools assisted with implementation, fixtures, tests, and documentation under human specification and review.

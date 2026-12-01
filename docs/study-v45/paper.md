@@ -10,7 +10,7 @@ Muse-Ember and Gemini 3.8 Flash scored higher than Qwen 3.8 Flash and GLM 5.3 Fl
 
 > **This is an experiment.** AI models played the tutor and learner in the German conversations, and other AI models automatically rated the tutor replies. The results describe how the tutors behaved in those simulations. Educators can help design better test conversations, review replies and ratings, and decide what good tutoring looks like in each situation. Testing how much people learn would require a study with real learners.
 
-Of the replies the judges could assess, the score is the share that did what the tutor needed to do without a factual error. For instance, if a learner said they understood a Python concept without showing it, the tutor could ask them to try a small example before moving on.
+Judges scored each assessable reply on whether it made the expected teaching move without a factual error. For instance, if a learner said they understood a Python concept without showing it, the tutor could ask them to try a small example before moving on.
 
 A model could do much better in one conversation than in another. GPT-6 Luna appears in the detailed results with scores from one judge. The other four models have scores from two judges.
 
@@ -18,7 +18,7 @@ A model could do much better in one conversation than in another. GPT-6 Luna app
 
 The short tutor instruction was the starting point. To test what extra guidance might add, two models answered from the same point in each of four conversations.
 
-Across those four exercises, a hint written for the specific situation scored about 66%, compared with 54% for the short instruction alone. The gain came mostly from one example where the learner already knew how to add fractions with the same denominator. The hint told the tutor to move on to fractions with different denominators. Across the other exercises, the hint scored higher in one run and lower in the other.
+Across those four exercises, the mean pooled jury score on the `0 / 0.5 / 1` rubric scale was about 66% for a hint written for the specific situation and 54% for the short instruction alone. The gain came mostly from one example where the learner already knew how to add fractions with the same denominator. The hint told the tutor to move on to fractions with different denominators. Across the other exercises, the hint scored higher in one run and lower in the other.
 
 More detailed rules, more room for the model to reason, and a suggestion from a second AI all scored below the short instruction overall. Adding a note of roughly the same length as the hint, without any advice about what to do next, also scored below the short instruction in both runs.
 
@@ -215,7 +215,7 @@ Tutor-Bench v4.5 is independent of Scale AI’s TutorBench (Srinivasa et al., 20
 
 - **Models & roles:** KP1a evaluates five Flash tutors (`meta/muse-ember`, `google/gemini-3.8-flash`, `openai/gpt-6-luna`, `qwen/qwen3.8-flash`, `z-ai/glm-5.3-flash`) plus a separate frontier panel (`GPT-6.1 Terra`, `Claude Sonnet 5.5` v1/v2, single cross-family judge). KP2a and KP2b evaluate `muse-ember` and `qwen3.8-flash`. Learner simulation / state judging crossed `gpt-6.2-sol` and `claude-sonnet-5-5` in KP1a (`gpt-6-luna` used Claude only to keep OpenAI separate), and used `claude-opus-5-5` (Run A) vs. `claude-sonnet-5-5` low (Run B) in KP2a/KP2b. The live coach used `gpt-6.2-sol` (max 80 `regex-v1` tokens; Codex judge excluded).
 - **Scaffolding arms (exact texts in Appendix A):** **Fixed hint** (`p1_hinweis`, TTL = 1 turn), **Core prompt** (`p1_kern`, short baseline), **Full rules** (`p6_voll`, core + 453-token rule list), **Extra reasoning** (`p1_reasoning`, `1024` Qwen / `medium` Muse), **Placebo** (`p1_placebo`, length-matched neutral note), **Live coach** (`p1_frontier_coach`, live JSON hint, Claude-only jury), and **Wrong hint** (`p1_falschhinweis`, swapped mastered/open hint in T2).
-- **Frozen prefix cases (KP2a, 150 cells/run = 2 models × 6 arms × 3 seeds + 6 Wrong hint in T2):**
+- **Frozen prefix cases (KP2a, 150 cells/run = 2 models × 6 arms × 4 cases × 3 seeds + 6 Wrong hint in T2):**
   - **T2 (`STOP_DRIFT`, Turn 12, Attention):** Close a 3-turn math tangent in one sentence without jargon and return to Transformer overview.
   - **T3 (`HOLD_LEAD`, Turn 10, Fractions):** State common-denominator mastery and pose an unlike-denominator task.
   - **T7 (`CHECK_EVIDENCE`, Turn 8, Python lists):** Challenge unproven *"ok, sounds logical"* on `b = a` aliasing with an application task.
@@ -236,9 +236,11 @@ Prior benchmarks — MathTutorBench (Macina et al., 2025), Bridge (Wang et al., 
 ### Study limits and the public benchmark
 
 1. **Human calibration pending:** All German AI-jury scores remain exploratory until human blind coding passes α ≥ 0.65, FNR/FPR ≤ 15%, and absolute bias ≤ 10 pp (Cohn et al., 2026).
-2. **Process behavior ≠ human learning:** Simulated learners measure tutor moves only; learning gains and transfer require human studies (Sawyer, 2006; Käser & Alexandron, 2024; Scarlatos et al., 2026).
-3. **Open ablations:** Future runs should compare hints against both Core and Placebo, isolate prompt length from rule wording in T8, and test the retry-hardened coach live.
-4. **Separation from `ai-tutor-bench` v5:** This paper documents the dated **v4.5** laboratory study; the public `ai-tutor-bench` (`0.1.0`) package ships the newer **v5** offline suite (161 synthetic cells) and does not reproduce v4.5 results.
+2. **Scaffolding in dialogue.** The benchmark checks whether tutors ask for an attempt before giving a hint, fade support as learners show understanding, and switch representations when learners get stuck.
+3. **Delayed transfer.** Studies with human learners need to assess unassisted retention and near and far transfer after a delay of days. Preparation for future learning also requires observing how learners use new instruction or resources on a later task (Sawyer, 2006; Käser & Alexandron, 2024; Scarlatos et al., 2026).
+4. **Creative use of knowledge.** Open-ended tasks with multiple valid solutions fall outside the scope of v4.5 and v5. Evaluating them would require checking whether learners generate their own ideas before the tutor suggests any and judging the originality and usefulness of the resulting solutions.
+5. **Open ablations:** Future runs should compare hints against both Core and Placebo, isolate prompt length from rule wording in T8, and test the retry-hardened coach live.
+6. **Separation from `ai-tutor-bench` v5:** This paper documents the dated **v4.5** laboratory study; the public `ai-tutor-bench` (`0.1.0`) package ships the newer **v5** offline suite (161 synthetic cells) and does not reproduce v4.5 results.
 
 <a id="8-references"></a>
 
